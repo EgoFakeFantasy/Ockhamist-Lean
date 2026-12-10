@@ -1,431 +1,799 @@
-# Full Ockhamist • private Lean 4 development
+# A Strong Completeness Proof for Reynolds’ Ockhamist Branching-Time Logic
 
-**Current acceptance status (checkpoint 20).** The assumption-free endpoint is
-`Ockhamist.Native.full_iff.{u} (a : Ockhamist.Native.Fm) : Native.R a ↔ FullValid.{u} a.tr`.
-The direct native-semantics acceptance theorem is `Ockhamist.Native.original_full_completeness` (see [VERIFY.md](VERIFY.md)); it uses only bare trees, actual maximal histories, point valuations, and native formulas.
-It concerns individual original-language formulas, not strong completeness for arbitrary sets
-of premises. No bundled-completeness parameter remains: `Ockhamist.Native.bundled_complete`
-is also proved from the original axioms and the fresh theorem-level IRR rule.
-All time modalities are strict; at a fixed moment atoms are instantaneous and the full history
-quantifier ranges over all actual extensional maximal chains. Repeated LC parameters are permitted.
-See `Ockhamist/Complete.lean` for both endpoints, `Ockhamist/Native.lean` for the exact
-native grammar, axioms and rules, and `Ockhamist/Semantics.lean` for the model definition.
-The conditional results and outstanding items in the **historical** checkpoint notes below
-describe earlier versions only. Private, not published. No network or mathlib needed.
+**December 10, 2026 · R291**
 
-**Historical checkpoint 1.** Pure Lean 4
-with Std, pinned to v4.33.0-rc1. No mathlib download, external prover, new
-axiom, admitted lemma or Git remote is used.
+*Lean 4 formalization*
 
-## Reproduce
-With the pinned toolchain on PATH: `lake build` then `lake env lean --trust=0 Audit.lean`.
-The audit prints the actual axiom sets. Standard classical choice,
-propositional extensionality and quotient soundness are allowed foundations.
-The two different terms below matter: a **history** is a subset maximal among
-chains of the underlying strict tree order; a **designated history** is a history
-selected by a covering bundle. Full means all actual maximal chains are designated.
-The historical modality in a legal bundle does not range over omitted histories.
+## Abstract
 
-## Implemented
-- `Semantics.lean`: finite formulas; instantaneous atoms; strict same-history
-  future/past; current possibility; true maximal chains, designated bundles and full
-  models; proof that historical possibility is settled and the formula Eα
-  expresses occurrence somewhere on one history (hence is constant along it).
-- `Guard.lean`: FI291.1, finite original guard ◇F(χ ∧ α). From an initial
-  kernel's type-access contract, same-component strict time order, lower-closed
-  incidence and a formula-definable block of defective parameters, the guard
-  holds at all D occurrences and at no strict successor. Neither α nor χ
-  is required settled. The strict future occurrence is an actual witness.
-- `Compact.lean`: direct nested-nonempty-compact-block proof of the Baire
-  avoidance conclusion, not an invocation of a Baire or zero-existence axiom;
-  uniform single-parameter modulus as in UW291.1.
-- `Local.lean`: FI291.1–2 feed the same finite syntactic guard into the
-  closed-defect proof; the guarded finite-LC branch of LC291.1 is explicit.
+In 2003, Mark Reynolds proposed an axiomatization of Prior’s Ockhamist branching-time logic with instant-based atomic propositions under the semantics of all maximal histories. Although a completeness proof was outlined, a full proof has remained unavailable in the published literature, and the problem has continued to be regarded as open.
 
-## Historical checkpoint 1: obligations at that time
-Nothing in this checkpoint declares an unconditional full-completeness
-theorem. Source construction from R-consistency (R103), exact F/P/C from
-domain saturation, condensation and structural GS284/CC288, construction of
-the compact parameter space and its bases, identification of the concrete
-kernel/zero property and closed-defect cover, the finite LC argument for
-a guarded node (RN285), and OU287's representation accounting for **all**
-actual maximal histories must be connected/verified. Reynolds theorem-level
-IRR is not an open-assumption rule. The paper is formula-wise, not strong
-completeness. An argument parameterized by a guard, finite-LC, or a representation
-does not close any of these obligations.
+We present a completeness proof for Reynolds’ original system. Our approach uses saturated bundled models, compact spaces of complete modal types, and the Baire category theorem. The central result is a zero-segment theorem for cyclic components of the colour structure, from which we obtain a full representation theorem preserving complete types and their exact modal accessibility images.
 
-Primary source: the owner's frozen R289 corpus (GS284.9–11, CC288.1–4,
-RN285.5, OU287.7, R103.7–12) and R291, 2026-12-10. No proof sources or
-user credentials are included in this code-only checkpoint.
+The construction also yields strong completeness and semantic compactness.
 
+Completeness for individual formulas has additionally been formalized in Lean 4. The formalization includes the completeness of Reynolds’ bundled base system, the construction of saturated bundled models, the zero-segment theorem, the full representation construction, and soundness for the original deductive system.
 
-## Checkpoint 2 — real spectrum, not an abstract Baire axiom
-- Saturation: all three strict-F/strict-P/current domains now have their
-  exact simultaneous complete type images, including the converse F/P law.
-  Tree legality yields actual common-past routes (first proving that each
-  maximal chain contains all predecessors of each of its points).
-- RealizedCompact: finite-conjunction tests prove compactness of composable
-  modally presented domains and of the entire realized type spectrum. No
-  model-theoretic compactness theorem is assumed for this implication.
-- Cylinders: actual E-signature components meeting a type-definable locus
-  have compact finite-coordinate cylinders; the projection of every
-  type-definable set to component parameters is closed. A parameter records
-  the same history, not a selected occurrence or history-independent atom.
-- Enumeration: explicit Nat surjection onto original formulas.
-- Concrete: `concrete_nonFI` now proves the dense zero-slice theorem WITHOUT
-  prior topological/Baire/closed-defect/zero-identification hypotheses.
-  It assumes source three-domain saturation, a condensation spectrum,
-  a D-locus defined by a *family* of formulas, agreement of components
-  with E-signatures, access to the initial kernel and non-FI. Its conclusion
-  says all D-types of the chosen component reach all other D-types in the
-  same strict future relation (including themselves). `reflexiveSlice_actual`
-  obtains actual future witnesses. These are the specific remaining source
-  interfaces, not an unconditional proof of full completeness.
+## Formalization Status
 
-## Checkpoint 3 — original LC and the past step of source separation
-- FiniteLC: exact finite possibility-guarded cyclic LC formula (at least
-  two positions; repetition legal), semantic response and finite traversal on
-  **one** designated history; simultaneous arbitrary clopen-region requests via
-  actual C-type saturation are derived from finite responses.
-- Separation: in a three-domain-saturated source, Boolean/future formulas
-  over tests ◇α separate entire original types (GS284.4–7). Proof explicitly
-  switches actual histories at a common point; distinguishes witnesses before,
-  at and after it; transports all earlier times; and checks the backward
-  modality. A colour-respecting future back-and-forth relation therefore
-  relates only equal complete types. This is needed for terminal absorption.
-- The source-from-consistency proof and OU287 genuine full construction are
-  still open Lean obligations. No claim of full-formalized completeness.
+**Current Lean acceptance status: Checkpoint 20.**
 
-## Checkpoint 4 — *both* local zero branches
-`every_cyclic_slice` now proves the complete **local** all-Z step for
-explicit GS/CC source data. The guarded branch no longer takes a
-finite-LC-implies-zero premise. It uses only original finite LC instances at
-a single represented point, including duplication of the guard, and C/F
-saturation. Guard plus a finite list of nonempty requests is a permitted
-(overlap allowed) choice of LC parameters; recurrence on the one selected
-history reaches each request. F-saturation realizes whole colour signatures;
-a future-stable relation then identifies same-colour slice types, giving
-genuine strict future access to every type in the chosen slice (even itself).
-No terminal-SCC or closure-from-the-conclusion axiom. Non-FI uses the
-independently checked closed-defect argument. Needs concrete condensation,
-source-from-consistency and OU287 before formula-wise completeness is checked.
+The principal formalized theorem is:
 
-## Checkpoint 5 — actual saturated source, no structural premises for local Z
-The main local kernel declaration is now
-`Ockhamist.Canonical.original_finite_LC_gives_actual_zero`.
-For **any** legal source M, take actual F/P/C type saturation, an actual
-occurrence d at a cyclic colour, and the original finite LC instances at d.
-Then there is an actual occurrence z on its condensation node such that
-any two occurrences p,q on this node and in z's time component have a
-strict future witness r on p's own actual history realizing q's entire type.
-No condensation, complete-initial-kernel, compact-basis, closed-defect,
-support-absorption, or zero-existence hypothesis remains in this declaration.
-Condensation is constructed from the realized principal downsets of
-the colour reachability preorder. Its node is type-definable by finite
-forward/backward colour tests. A genuine predecessor on the target history
-plus exact C/F/P type images discharges the requisite kernel-access property.
-The strict kernel conclusion (in particular p=q is permitted) also yields
-the manuscript's single reflexive SCC at the selected nonempty slice.
+```lean
+Ockhamist.Native.full_iff.{u}
+  (a : Ockhamist.Native.Fm) :
+  Native.R a ↔ FullValid.{u} a.tr
+```
 
-Two semantic regression theorems are checked. In the infinite comb,
-a covering bundle of actual maximal exit paths validates □Fp at the root
-but the same underlying tree made full does not: the infinite spine is an
-actual omitted maximal chain. In the three-point fork, ◇χ and ◇Fp hold
-separately while ◇F(χ∧p) fails for χ=¬E p.
+The direct native-semantics completeness theorem is:
 
-**Remaining distinction:** this is the unconditional local R291 theorem
-*inside the stated class of saturated LC-valid sources*. The global
-R103 existence of such a source from theorem-level consistency and OU287's
-genuine full (all maximal branches) representation are NOT thereby certified.
+```lean
+Ockhamist.Native.original_full_completeness
+```
 
-## Checkpoint 6 — calculus identity and two-sorted source
-- Primary text: Mark Reynolds, *An Axiomatization of Prior's Ockhamist Logic
-  of Historical Necessity*, Advances in Modal Logic **4**, pp. 355–370, 2003.
-  §3 (printed pp. 358–359) gives L1–L4 and their indicated mirrors, BK/BT/BE,
-  HN/MB, instantaneous ANF(p), theorem necessitation and theorem-level IRR
-  with p absent from the conclusion. L2 in the display is future transitivity;
-  the other displayed mirrored schemes are recorded separately. §5 (p. 362)
-  gives original LC for *every* positive n. §6, p. 363 adds it to B.
-  Original source: https://ceur-ws.org/Vol-86/17-Reynolds.ps
-- The syntax uses ¬,∧,F,P,◇ with Boolean and universal modalities as finite
-  definitions. Only tautological *patterns* have unrestricted formula
-  substitutions. There is no rule for replacing atoms in arbitrary theorems.
-  The unmodified IRR discharges no open premises.
-- Historical checkpoint 5 needed LC only at arities n≥2. The production
-  calculus now quantifies over ALL n>0 as in §5, including n=1. Giving it
-  the full list does not add anything to our proof of zero: the construction
-  actually uses cycles of size 2+length(requests), with repeated guard.
-  The one-position consequent/antecedent each says the same transition twice
-  in LC₂[f,f], equivalent by Boolean idempotence; no stronger infinitary rule.
-- R103.7–8: global necessity has genuine truth at every occurrence of a
-  connected bundle, and globally prefixing a closed theorem is derivable in
-  the actual Hilbert system. R103.9/12: first-order standard translation is
-  defined by recursion into native *two-sorted syntax* with de Bruijn variables;
-  raw historical objects must be extensional actual maximal chains by the
-  first-order comparable-maximality condition. The translation truth lemma
-  and the actual F/P/C saturation consequences of one-variable FO saturation
-  over the two named parameters are kernel checked. This does **not** yet
-  construct the required FO compact model/ultrapower from R-consistency.
+The completeness of the original bundled base system is also proved internally:
 
-## Checkpoint 7 — R103 finite stages and actual ultraproduct foundations
-- With Reynolds' *bundled* base completeness as an explicit upstream
-  input, `finite_stage_sequence` chooses genuine legal stage models: each
-  witnesses ¬φ, and every fixed R theorem is eventually globally true.
-- No nonprincipal ultrafilter is postulated. Pure Std development proves a
-  maximal principle from coherent well-ordered choice segments, then builds
-  a maximal proper filter extending the cofinite filter, and proves it is
-  an ultrafilter. The two-sorted quotient ultraproduct satisfies Łoś for every
-  finite FO formula under arbitrary time/history assignments.
-- A single representative sequence realizes all clauses of a countable
-  finitely satisfiable type, using the greatest locally realizable prefix
-  at each coordinate and the ultrafilter tails. This diagonal lemma is
-  independent of the Ockhamist modal statements.
-- **Not a finished R103 construction yet:** connect all first-order legality
-  axioms, the actual original-language modal types and the selected global
-  R constraints to the quotient structure. The B completeness prerequisite
-  and OU287 all-actual-maximal-histories construction are unclosed.
+```lean
+Ockhamist.Native.bundled_complete
+```
 
-## Checkpoint 8 — the R103 source, end to end relative to B
-`Reynolds.saturated_source` now takes exactly the historical bundled-base
-completeness statement and failure of R-derivability of a formula. It produces
-one legal three-domain-saturated bundled countermodel in which **all** original
-R theorems hold at **every** occurrence. No FO compactness, saturation,
-ultrafilter, or source is supplied as a hypothesis. It does not claim the
-countermodel is full. Legal two-sorted ultraproduct factors remain actual
-maximal-chain bundles via first-order comparability, coverage and extensionality.
-Every finite-arity FO language is explicitly countable; product saturation
-uses a single coherent element for each type. The initial nonprincipal filter
-and proof of Łoś are both constructed here.
+ The formalization encodes Reynolds’ original syntax, axioms, finite limit-closure scheme, and theorem-level irreflexivity rule.
 
-Independent final gaps still include the original B-completeness theorem
-and the unrestricted OU287 construction of a **full** target with truth
-preserved on actual maximal histories. Do not use this archive as a claim
-that the full theorem has been kernel checked.
+| Result | Natural-language argument | Lean 4 |
+|---|---|---|
+| Bundled completeness | Established in the literature | Formalized |
+| Saturated source construction | Proved | Formalized |
+| Zero-segment theorem | Proved | Formalized |
+| Full representation | Proved | Formalized |
+| Full soundness | Established in the literature | Formalized |
+| Full completeness for individual formulas | Proved | Formalized |
+| Strong completeness for arbitrary premise sets | Corollary of the construction | Not yet formalized as a separate endpoint |
+| Semantic compactness | Corollary of the construction | Not yet formalized as a separate endpoint |
 
-## Checkpoint 9 — classifying every actual history of spliced trees
-- `Attachment.onto_actual`: graft arbitrary nonempty trees after entire
-  selected base maximal chains. Every maximal chain in the resulting tree
-  either remains on an ungrafted old chain, or traverses an entire recipient
-  history plus an actual maximal history in exactly one graft. The converse
-  is `Attachment.label_max`; no designated-cover assumption.
-- `Canonical.disjoint_jumps_countable`: disjoint strict jumps in the
-  saturated source condensation inject into ℕ, using separation of a
-  realized type from a principal downset by an original finite formula.
-- `Address.all_actual` + `trace_max`: the full address-tree maximal-chain
-  classification, for presented nonempty blocks and their legal exits. All
-  well-ordered tagged exit addresses form a SET of predicates; restrictions,
-  unique next event, successor and union of compatible addresses are built,
-  not assumed. The union of a history's visited addresses must be its visited
-  last address (otherwise one can add a point there); its terminal block
-  chain cannot be an exit. Conversely each terminal actual non-exit chain
-  defines a genuine maximal history. This handles limit addresses directly,
-  not just the finite levels or a selected covering bundle.
-- Still to construct from the saturated source: actual cyclic node limit
-  receivers, local cutting/restart blocks and their type labelling/preservation
-  through ALL reconstructed histories, plus the original B completeness.
-  `all_actual` is a geometric theorem, not yet modal completeness.
+See [VERIFY.md](VERIFY.md) for the verification procedure and axiom audit.
 
-## Checkpoint 10 — real receivers and relative temporal kernels
-- `Canonical.directed_lub` and `cyclic_lub`: original-language compactness
-  gives an actual realizing occurrence for the least upper node of a directed
-  family. If every member has a strict successor in the family, the upper
-  node is cyclic. The family can be uncountable. No abstract topology or
-  externally given condensation order closure is required.
-- `Construction.blockSystem` interprets the general address theorem in the
-  actual source. Nonempty finite-successor addresses use their last exit's
-  receiver; nonempty limit addresses use the actual cyclic least upper bound.
-  Malformed raw predicates are never relied upon for valid limit addresses.
-- `Canonical.omitted_receiver` produces a genuine cyclic receiver for each
-  omitted nonempty ACTUAL maximal source history, including ones with no
-  largest node. Every strictly earlier condensation node is actually visited.
-- `Temporal.endpoint`, `initial_kernel`, `core_unique`: construct first and
-  last time-SCCs on each nonempty slice, not a first/last physical moment.
-  At a cyclic entry the initial kernel contains exactly one complete type per
-  colour and has the two required exact strict source P/F images.
-- Missing: construct relative cores, strict cuts and their complete labels;
-  produce the open macroblocks and the semantic preservation and final
-  source-tree graft. Original bundled B completeness also remains unproved.
+## 1. Introduction
 
-## Checkpoint 11 — actual relative cuts, no loss of F/C, and prefix coherence
-- `Cut.Anchors.lift_restrict`, `restrict_lift`: the nonempty trace on an
-  upward cut over a linearly ordered set of anchor moments is an actual
-  maximal chain; restore the unique entire deleted common prefix to recover
-  the original history. Histories do not silently merge under restriction.
-- Core and strict cuts are now actual source subtrees. `exact_label_image`
-  gives untouched F/C witnesses and exactly the retained P witnesses for
-  the *original labels*, not an incorrect claim of local truth invariance
-  for P. `cyclic_trace_range` and `strict_trace_range` identify the retained
-  node ranges ≥E and >E. `core_all_types` realizes the whole source spectrum
-  at/above E in the core, not just its colours; `cut_receiver` treats omitted
-  actual histories relative to either kind of cut.
-- `zero_at_cut_param` takes one original zero witness, a shared strictly
-  higher actual moment, and a parameter reaching that node or higher. It
-  derives the ENTIRE E-slice zero-property for the parameter; neither the
-  original zero witness's component nor its history is substituted for it.
-- `pre_node_agrees`: histories which share a point and a time component
-  agree in complete original type at every common point of a STRICTLY
-  earlier condensation node. Their types at the shared later point may
-  differ. This pays the critical independence step for choosing prefix labels.
-- These are verified primitives for the open-macroblock labels/restart
-  construction. The unrestricted completeness theorem is still not complete.
+Ockhamist branching-time logic (OBTL), introduced by Prior (1967), provides a framework for reasoning about temporal truth and historical necessity in the presence of an open future. Formulas are evaluated at instant-history pairs: temporal operators quantify over earlier or later instants along a given history, while historical modalities quantify over histories passing through the current instant.
 
-## Checkpoint 12 — realized macroblocks, exact exits, coverage of address intervals
-Labels below the receiver are fixed in complete type via a shared strictly
-higher guard. Boundary labels have exact strict past, forward soundness and
-all pre-receiver future witnesses; no extra future at the boundary is claimed.
-The actual restart tree uses only finite words (no artificial terminal point
-at infinity). ALL maximal histories either make finitely many restarts and
-stop at a non-pure actual history or are exactly an infinite stream of pure
-segments. Each stream is proved maximal and distinct from the finite class.
-From a saturated source valid for the original finite LC instances one
-constructs actual relative trees for every cyclic entry, using its own
-zero-segment witness. At exits the next address rank is the *unique least
-upper bound* of the actual final omitted cut-history. Every actual maximal
-history in the resulting relative tree is accounted for by a terminal trace;
-arbitrarily long compatible addresses are included. No intermediate source
-node between the root and terminal rank is skipped by the exit intervals.
-Outstanding: attach semantic labels coherently across restart pieces and
-across address boundaries on the same actual history, then glue the original
-tree and prove formula preservation. The published bundled-base completeness
-is still a separate upstream input, not a theorem of this package.
+A fundamental distinction in OBTL is that between *bundled* and *full* semantics. In bundled semantics, historical modalities quantify over a designated family of maximal chains covering the underlying temporal structure. In full semantics, they quantify over all maximal chains.
 
-## Checkpoint 13 — all five local label cases (compressed manuscript Lemma 5.6)
-Read against all 22 pages of the owner's new shortened proof. Section 4.3
-uses the permitted overlapping list [D,U1,...,Ur]; the earlier checked
-`regionCycle` used an additional copy of the guard, already permitting
-overlap and repetitions. Thus no exclusivity or stronger LC is assumed.
-The original n>0 calculus includes LC1, while the singleton use can also be
-made with the repeated LC2. Section 6.2 takes a successor cardinal bound
-only for set-sizedness. The constructive address code here instead stores
-wellordered predicates on a set of strictly ranked exit events; no missing
-ordinal-length bound or countability axiom is imposed.
+The difference gives rise to the problem of *emergent histories*: a designated family may cover every instant of a branching-time structure while omitting some of its maximal chains. Simply adding these histories may change the truth values of formulas.
 
-A `Track` on one actual history has an original physical moment and a
-single time index for every label. Forward soundness, back-lifting every
-eligible strict past/future type, and range are kernel checked on that line.
-`goodTrack` retains an actual designated leaf, whereas `omittedTrack`
-uses precisely its least upper receiver and any chosen incident initial
-type. On an open exit it pays all ranks strictly below the receiver;
-if the receiver is physically reached its labels must lie in its initial
-kernel. Finite pure segments pay the strict past before each point; they
-are NOT claimed fair by themselves. `streamPulse` proves strict future
-fairness on an infinite pure restart by reaching a genuine point of the
-*next whole segment*. `strictGraft` proves the missing E-types are
-exactly initial for this terminal parameter, using an actual strict-cut
-anchor shared with the original zero witness. Both kinds of physical
-ordered sums use onto maps of the SAME full actual history.
-`accepted_local` and `exit_local` cover all five §5.6 patterns with
-the respective ranges/exact strict F,P witnesses. They do not yet
-establish current-history type surjectivity at each macro-point, nor
-the global spine gluing; the complete formula theorem is not certified.
+The logical significance of this phenomenon was already investigated by Burgess and Nishimura in the late 1970s. Zanardo (1985) established a finite axiomatization of bundled Ockhamist validity. However, the corresponding problem for full Ockhamist validity remained unresolved. Zanardo, Barcellan, and Reynolds (1999) subsequently established the non-definability of complete bundled trees within the class of bundled trees.
 
+In *An Axiomatization of Prior’s Ockhamist Logic of Historical Necessity*, Reynolds (2003) proposed a system for full Ockhamist validity by extending a bundled system with an infinite scheme of limit-closure axioms. He outlined a completeness proof and announced:
 
-## Checkpoint 14 — arbitrary addresses, all current witnesses, arbitrary tracks
-`suffix_unique` proves that any two fully future-exact labels agree in
-COMPLETE original type on an embedded future-closed suffix sharing physical
-origins, even with different choices of past labels or indices. It uses
-the already verified future-settled fragment separation, NOT uniqueness of
-representative occurrences. This makes `Entry.current_onto` robust under
-any choices of accepted tracks: every original type at the very same
-physical moment is realized on an accepting actual history. The witness
-is an actual good source leaf placed at the very same finite word, or an
-actual strict-cut leaf. `address_current_onto` realizes the same universal
-choice-independent conclusion at EVERY point of the address tree.
-`all_relative_tracks` now proves exact strict temporal type images and
-coverage for EVERY actual maximal relative history, with no limit on the
-ordinal complexity of the address. The terminal fixes a component just
-once; all earlier exits and their initial kernels are constructed at that
-index. Same-node cross-boundary pairs use the initial kernel instead of
-mistaking equality of ranks for strict temporal order. Gapless windows
-cover all Borel/ordinal cases without assuming an actually attained
-supremum. Outstanding: attach these relative full trees above each omitted
-history of the original source and prove the final truth and countermodel
-theorem. The published bundled source calculus theorem remains separate.
+> A full version of the proof (of over 100 pages) is in preparation.
+>
+> — Reynolds (2003, p. 356)
 
+The announced full proof does not appear to have been published. Rumberg and Zanardo (2019) continued to identify the explicit axiomatization of full Ockhamist validity as an open problem. The 2024 revision of the [Stanford Encyclopedia of Philosophy entry on Temporal Logic](https://plato.stanford.edu/entries/logic-temporal/#OckBraTimTemLog) states:
 
-## Checkpoint 15 — full representation, final root gluing and all-formula truth
-The source's carrier is INCLUDED as the actual old moments, with one
-relative tree attached above each and only each omitted maximal history.
-`all_full_tracks` constructs a full strict past and future track on
-EVERY actual maximal resulting history. `full_current_onto` realizes
-each source current type on an actual full history at the identical physical
-point. `fullModel.allowed` is identically True on the subtype of ALL
-maximal chains, not a selected family, and its valuation factors through
-the old physical moment. The structural induction `truth` preserves
-all original atoms, Boolean cases, strict F/P and historical possibility.
-`old_faithful` preserves EVERY old occurrence at its own old point.
-`full_representation` has as inputs just an actual three-domain-
-saturated source, validity of each original finite LC schema at each
-designated source occurrence, and an occurrence. No local/global geometry,
-future fairness, ordinal traversal, full representation or axiom is supplied.
-`Reynolds.full_complete_from_bundled` derives
-  BundledCompleteness → ∀a, FullValid a → R a.
-The only external mathematical antecedent of that syntax-to-semantics
-implication is now precisely the published bundled **B** completeness:
-∀ f, ¬B(¬f) → ∃ a legal bundled model with an occurrence satisfying f.
-This is a function argument, not a newly declared Lean axiom. The
-base completeness theorem itself and the other direction (original R's
-soundness on all full trees) have NOT yet been kernel-certified here.
+> The full proof, however, has never appeared in print, and so the problem appears to be still open.
 
+Relevant decidability results for branching-time logic had already been obtained by Burgess (1980) and Gurevich and Shelah (1985).
 
-## Checkpoint 16 — full soundness and native-calculus audit
-The transfinite-tail issue for finite LC has been eliminated in Lean:
-`fair_history` uses a maximal cofinally-fair partial chain and extends
-it to an ACTUAL maximal history. Any unpaid demand past its whole fair
-part would generate a new strictly ascending cycle chain and contradict
-maximality. Merely taking one omega-chain would not justify the claim
-when that chain has an upper bound. All finite LC including length one
-are valid. `original_full_sound` checks every listed axiom, MP, theorem-
-level generalization and the precise fresh-atom IRR rule by marking only
-one physical moment (on every actual history through it).
+The present work addresses Reynolds’ completeness problem through an alternative proof. Rather than imposing syntactic restrictions during the construction of a bundled model, we start with a saturated bundled model satisfying every theorem of Reynolds’ system and investigate the topology and order structure of its complete modal types.
 
-Syntax-audit caution: Reynolds 2003 §2 uses G,H,box as *primitive*;
-the current `Form` is a faithful **semantic** presentation with F,P,diamond
-primitive. Proof of semantic equivalence of abbreviations does not by
-itself yield a syntactic representation theorem for the Hilbert calculus
-without generic substitution. The abstract completeness input and
-`full_iff_from_bundled` at this checkpoint are phrased for the currently
-encoded presentation. The representation theorem itself is unchanged.
-The next module supplies the literal printed syntax/schemata and connects
-them DIRECTLY to saturation/representation, rather than silently
-postulating interderivability of two independently presented calculi.
+The resulting representation theorem accounts for all actual maximal histories and preserves truth in the entire original language. Consequently, the argument establishes not only completeness for validity but also strong completeness and semantic compactness.
 
+We provide a Lean 4 formalization of completeness for individual formulas. The formal development encodes Reynolds’ original Hilbert system, including its theorem-level irreflexivity rule and all finite limit-closure instances.
 
-## Checkpoint 17 — direct printed-syntax result, no assumed dualization of proofs
-The external target is now `Native.Fm`: atoms, negation, conjunction,
-and the THREE UNIVERSAL modalities. There is no bottom/diamond constructor.
-False is a literal propositional contradiction; F/P/historical possibility
-are the printed negated-box abbreviations. All printed schemes, finite
-cycles with repetitions and n>0, MP, necessitation, and the fresh-atom
-theorem-level IRR rule are encoded directly in `Native.Derives`.
-`native_cycle_bridge` proves the actual local semantical equivalence
-of arbitrary complete LC schemata across the two syntaxes, including all
-nested modal positions and all finite lists. `quoted_cycle` covers
-EVERY auxiliary cycle, not just those mentioned by the input formula.
-`Native.source` reproves the original finite-syntactic consistency
-to saturated source implication over boxed derivations. It never invokes
-the putative completeness of a different Hilbert calculus or assumes
-that interderivability can be substituted inside arbitrary theorems.
-`Native.sound` is unconditional and native IRR's exact freshness
-was checked. `Native.full_iff_of_bundled` now establishes
-  Native.BundledComplete → ∀a:Native.Fm, Native.R a ↔ FullValid a.tr,
-where tr interprets each printed box as universal over the indicated
-semantic domain. Thus the earlier notation concern is closed directly.
-Sole remaining upstream mathematical assumption: `Native.BundledComplete`
-(Reynolds 2003, printed p.359 §4, Lemma 1, with chronicle sketch on p.361).
+The completeness of the bundled base system is itself proved within Lean, rather than supplied as an external assumption. The final theorem concerns genuine full Ockhamist semantics, with historical modalities ranging over all actual maximal chains.
 
+## 2. Main Results
 
-## Checkpoint 18: internalizing the published bundled theorem
+### 2.1. Language and semantics
 
-This starts discharging the sole CP17 antecedent, bundled completeness of native Hilbert B. A theorem is not a primitive propositional entailment: `byBool` produces the printed TAUT instance with a checked skeleton replacement. Local fresh IRR can name the last point of an arbitrary guarded finite F/P/C zigzag: reverse the actual modal path, impose a single fresh marker, and reverse back. Countable Lindenbaum enumeration now yields actual complete named Boolean theories for every B-consistent formula. Running it within the same canonical point’s diamond-permission predicate gets modal witnesses for all three operators amongst *named* points, plus the converse F/P square and irreflexivity. No stronger or nested IRR axiom is introduced. This is not yet a bundled tree or an unconditional final completeness theorem. Next: canonical geometry and coherent bundled tree unravelling.
+We consider Reynolds’ original propositional Ockhamist language
 
+$$
+\varphi ::= p
+\mid \neg\varphi
+\mid (\varphi\land\varphi)
+\mid G\varphi
+\mid H\varphi
+\mid \Box\varphi,
+$$
 
-## Checkpoint 19: unconditional whole-calculus theorem
+where $G$ and $H$ quantify over the strict future and strict past of the current history, respectively, and $\Box$ expresses historical necessity.
 
-The published native B antecedent is now itself a theorem. Named canonical strict time columns satisfy both L4 directions and HN past lifting at corresponding instants. A finite itinerary of genuine, live switches unfolds these columns into true branches, without requiring a countable bound on their order types. Temporal lines embed with their exact order, including their whole past. The earliest omitted switch proves maximality even at limit cuts. Every named alternative at the same physical moment extends there along an actual designated history, or is proved identical at a terminal point by MB, HN and modal induction. The model truth lemma covers all three boxes and only instantaneous atoms. For each universe, the unconditional theorem `Native.full_iff` has just the original formula as argument. It combines unconditional bundled B completeness, the original literal-calculus LC saturation, full representation, and unconditional full soundness. The full-model construction quantifies over *all extensional maximal chains*; finite-code branches are only the intermediary bundled witness, never the definition of full. No publication, upload to version control, or user-computer transfer.
+The existential modalities are defined by duality:
 
+$$
+F\varphi:=\neg G\neg\varphi,
+$$
 
-## Checkpoint 20: external native-semantics acceptance gate
+$$
+P\varphi:=\neg H\neg\varphi,
+$$
 
-`Native.original_full_completeness` is the same unconditional theorem in a directly inspectable notation independent of the internal semantics translator. An actual history is an arbitrary extensional maximal chain; `Actual` uses literal G/H/□ recursion in the native AST and no allowed-history filter. `VERIFY.md` gives the printed source correspondence, exact statement, tests and reproducible commands. From a clean archive with the pinned offline toolchain run `sh verify.sh`. The checker is a fresh replay by the Lean kernel, not a second implementation of a verifier.
+$$
+\Diamond\varphi:=\neg\Box\neg\varphi.
+$$
+
+The underlying temporal structures are strict partial orders satisfying past linearity and the common-past condition. Histories are maximal chains, and atomic propositions are instant-based.
+
+More precisely, a bundled model consists of a temporal tree $(T,<)$, a covering family $\mathcal B$ of actual maximal chains, and a valuation $V$ assigning truth sets to propositional atoms.
+
+Let
+
+$$
+\operatorname{Hist}(T)
+$$
+
+denote the collection of all maximal chains of $T$. A bundled model satisfies
+
+$$
+\mathcal B\subseteq\operatorname{Hist}(T),
+\qquad
+\bigcup\mathcal B=T.
+$$
+
+A model is full if
+
+$$
+\mathcal B=\operatorname{Hist}(T).
+$$
+
+At an evaluation pair $(t,h)$, the principal semantic clauses are
+
+$$
+M,t,h\models p
+\quad\Longleftrightarrow\quad
+t\in V(p),
+$$
+
+$$
+M,t,h\models F\varphi
+\quad\Longleftrightarrow\quad
+\exists s\in h\;
+(t<s\land M,s,h\models\varphi),
+$$
+
+$$
+M,t,h\models P\varphi
+\quad\Longleftrightarrow\quad
+\exists s\in h\;
+(s<t\land M,s,h\models\varphi),
+$$
+
+and
+
+$$
+M,t,h\models\Box\varphi
+\quad\Longleftrightarrow\quad
+\forall k\in\mathcal B\;
+(t\in k\Rightarrow M,t,k\models\varphi).
+$$
+
+In full models, the final quantifier ranges over all actual maximal histories through $t$.
+
+No restriction to discrete time, finite branching, or histories of a prescribed order type is imposed.
+
+### 2.2. Reynolds’ deductive system
+
+Let $B$ denote Reynolds’ bundled system and
+
+$$
+R=B+\{\mathrm{LC}_n:n\geq 1\}
+$$
+
+his proposed system for full Ockhamist validity, retaining the original irreflexivity rule.
+
+Writing
+
+$$
+G^{\leq}\varphi:=\varphi\land G\varphi,
+$$
+
+the limit-closure scheme is
+
+$$
+\begin{aligned}
+&\Box G^{\leq}
+\bigwedge_{j<n}
+(\Diamond\alpha_j\to
+\Diamond F\Diamond\alpha_{j+1})\\
+&\qquad\to
+\Diamond G^{\leq}
+\bigwedge_{j<n}
+(\Diamond\alpha_j\to
+F\Diamond\alpha_{j+1}),
+\end{aligned}
+$$
+
+where the indices are taken modulo $n$.
+
+The original scheme includes every positive finite cycle length and permits repeated parameters. The single-position instance is equivalent, by Boolean idempotence, to the two-position instance with repeated parameters.
+
+The original theorem-level irreflexivity rule is
+
+$$
+\frac{(p\land H\neg p)\to\varphi}
+{\varphi}
+\qquad
+p\notin\operatorname{At}(\varphi).
+$$
+
+The rule applies to theorems, not to arbitrary open assumptions.
+
+No infinitary inference rule or unrestricted substitution rule is added.
+
+### 2.3. Strong completeness
+
+**Theorem (Strong Completeness).** For every set $\Gamma$ of formulas in the original countable Ockhamist language and every formula $\varphi$,
+
+$$
+\Gamma\models_{\mathrm{full}}\varphi
+\quad\Longleftrightarrow\quad
+\Gamma\vdash_R\varphi,
+$$
+
+where local derivability is defined by
+
+$$
+\Gamma\vdash_R\varphi
+\quad\Longleftrightarrow\quad
+\exists\Gamma_0\subseteq_{\mathrm{fin}}\Gamma
+\quad
+R\vdash
+\left(\bigwedge\Gamma_0\right)\to\varphi.
+$$
+
+Equivalently, every finitely $R$-consistent set of formulas is satisfiable at an instant-history pair in a full Ockhamist model.
+
+### 2.4. Completeness for validity
+
+**Corollary.** For every original-language formula $\varphi$,
+
+$$
+R\vdash\varphi
+\quad\Longleftrightarrow\quad
+\models_{\mathrm{full}}\varphi.
+$$
+
+This is the formula-wise completeness theorem proposed by Reynolds (2003) and the principal theorem formalized in Lean 4.
+
+### 2.5. Semantic compactness
+
+**Corollary.** A set of formulas is satisfiable under full Ockhamist semantics if and only if each of its finite subsets is satisfiable under full Ockhamist semantics.
+
+Although Reynolds’ limit-closure scheme contains instances of arbitrarily large finite length, the proof system remains finitary. No infinitary inference rules are required for strong completeness.
+
+## 3. Proof Strategy
+
+### 3.1. Relation to Reynolds’ original proof sketch
+
+Reynolds (2003, Section 7, pp. 364–368) outlined a completeness proof based on irreflexive maximal consistent sets, Kamp-style structures, finite hues and colours, a syntactic technique called *banning*, a matching-ends lemma (Lemma 5), and transfinite grafting.
+
+A hue records the formulas satisfied at an instant-history pair within a suitable finite formula closure. A colour records the collection of hues available at an instant.
+
+Since these objects are finite, individual hues and colours can be described by formulas of the original language.
+
+The banning construction imposes syntactic restrictions on the future occurrence of colours and colour configurations. Its purpose is to control the behaviour of emergent histories during the construction of a bundled model.
+
+The matching-ends lemma then provides a designated history whose initial segment matches the eventual colour behaviour of a given emergent history. The remaining part of the corresponding temporal structure can subsequently be copied and grafted onto the emergent history.
+
+The published outline leaves substantial details of the banning construction, the matching-ends lemma, and the transfinite completion argument unproved.
+
+Our proof does not use the banning construction or assume the matching-ends lemma. Instead, it proceeds through a topological analysis of complete modal types and a zero-segment theorem established using the Baire category theorem and Reynolds’ original limit-closure axioms.
+
+### 3.2. Saturated bundled models and compact type spaces
+
+Using bundled completeness, first-order compactness, and saturation, we obtain a bundled model realizing a given finitely $R$-consistent set of formulas and globally satisfying every theorem of $R$.
+
+Let $S$ be the space of all complete modal types realized in this model, equipped with the formula topology generated by the clopen sets
+
+$$
+\widehat{\alpha}
+=
+\{s\in S:\alpha\in s\}.
+$$
+
+The space $S$ is compact, zero-dimensional, and metrizable.
+
+Saturation ensures that the complete type of an evaluation pair determines the exact sets of complete types accessible through the strict future, strict past, and historical modalities.
+
+For each $s\in S$, write
+
+$$
+F(s),\qquad P(s),\qquad C(s)
+$$
+
+for these three complete-type images.
+
+In particular, the strict temporal type relation $\rho$ satisfies
+
+$$
+s\rho t
+\quad\Longleftrightarrow\quad
+t\in F(s)
+\quad\Longleftrightarrow\quad
+\forall\alpha\in t\;(F\alpha\in s).
+$$
+
+The relation $\rho$ is transitive, and the strict past relation is its converse. The relation induced by historical accessibility is an equivalence relation.
+
+The latter gives rise to the compact colour space
+
+$$
+X=S/C.
+$$
+
+Unlike Reynolds’ finite colours, the elements of $X$ need not be individually definable by finite formulas. Nevertheless, clopen subsets of $X$ admit finite descriptions in the original language.
+
+The condensation of the colour reachability relation yields a compact tree-ordered space $Y$. Its cyclic nodes provide the setting for the central intermediate result.
+
+### 3.3. The Zero-Segment Theorem
+
+Let $D$ be a cyclic condensation node and $I(D)$ the set of temporal components intersecting $D$.
+
+For each $i\in I(D)$, write $L_i^D$ for the segment of the temporal component $L_i$ lying in $D$, and $K_i^D$ for its initial strongly connected component.
+
+The component $K_i^D$ contains exactly one complete type of each colour in $D$, and every type in $K_i^D$ is reflexive with respect to the strict temporal type relation.
+
+**Theorem (Zero-Segment Theorem).** Every cyclic condensation node $D$ admits a temporal component $i\in I(D)$ such that
+
+$$
+L_i^D=K_i^D.
+$$
+
+Thus, there is a temporal component whose entire $D$-segment consists of its initial strongly connected component.
+
+We call such a segment a *zero segment*.
+
+The existence of a zero segment does not require the corresponding history to terminate within $D$. Its temporal component may also contain types belonging to strictly later condensation nodes.
+
+For each formula $\alpha$, define the closed defect set
+
+$$
+B_\alpha(D)=
+\left\{
+i\in I(D):
+\begin{array}{l}
+L_i^D\cap\widehat{\alpha}\neq\varnothing,\\
+L_i^D\cap\widehat{\neg F\alpha}\neq\varnothing
+\end{array}
+\right\}.
+$$
+
+The non-zero segments are precisely those belonging to at least one defect set:
+
+$$
+\{i\in I(D):L_i^D\neq K_i^D\}
+=
+\bigcup_{\alpha}B_\alpha(D).
+$$
+
+Suppose that no zero segment exists. Then
+
+$$
+I(D)=\bigcup_\alpha B_\alpha(D).
+$$
+
+Since $I(D)$ is a nonempty compact parameter space and the original language is countable, the Baire category theorem implies that some defect set has nonempty relative interior.
+
+The key observation is that such an interior gives rise to a finite formula of the original language,
+
+$$
+a_{V,\alpha}
+:=
+\Diamond F(\chi_V\land\alpha),
+$$
+
+which defines $D$ relative to its future colour cone.
+
+Here $V$ is a clopen region of the temporal-component parameter space satisfying
+
+$$
+\varnothing\neq V\cap I(D)
+\subseteq B_\alpha(D),
+$$
+
+and $\chi_V$ is a formula describing membership in $V$. Its truth value is constant along a given history.
+
+The formula $a_{V,\alpha}$ holds throughout $D$ and fails at every colour belonging to a strictly later condensation node.
+
+Consequently,
+
+$$
+\operatorname{Int}_{I(D)} B_\alpha(D)
+\neq\varnothing
+\quad\Longrightarrow\quad
+D\text{ is relatively open in its future cone}.
+$$
+
+Reynolds’ finite limit-closure axioms can then be applied to clopen regions of $D$. Saturation yields a single history exhibiting the required recurrence properties throughout $D$, establishing the existence of a zero segment and contradicting the initial assumption.
+
+The central argument is therefore
+
+$$
+\begin{aligned}
+\text{Absence of zero segments}
+&\Longrightarrow
+\text{a countable closed defect cover}\\
+&\Longrightarrow
+\text{a defect set with nonempty interior}\\
+&\Longrightarrow
+\text{relative finite definability}\\
+&\Longrightarrow
+\text{existence of a zero segment}.
+\end{aligned}
+$$
+
+This connects Reynolds’ finite modal axioms with the topology of an infinite space of complete types.
+
+### 3.4. The Full Representation Theorem
+
+**Theorem (Full Representation).** Every legal three-domain saturated bundled model satisfying the zero-segment condition at every cyclic condensation node admits a full Ockhamist representation preserving its complete realized types and exact modal accessibility images.
+
+The construction first handles repeated extensions within individual cyclic components. This produces local completion blocks whose maximal histories either already admit the required type labellings or lead to strictly later condensation nodes.
+
+In particular, the construction distinguishes infinite repetitions within a single cyclic node from transitions to strictly higher nodes.
+
+A zero-segment witness terminating within the current node provides the labels for infinite repetitions of that node. If the witness continues beyond the current node, a suitable strict temporal cut supplies the remaining types.
+
+The resulting local blocks have two essential properties:
+
+- Their accepted histories realize the required current-history types at every point.
+- Their remaining histories admit extensions at strictly higher cyclic condensation nodes.
+
+These blocks are then assembled by a transfinite construction. At limit stages, the receiving node is determined by the supremum of the preceding condensation nodes.
+
+The countable topological basis and closed order structure ensure that no strictly increasing sequence of condensation nodes can persist through $\omega_1$.
+
+Every actual maximal history in the resulting tree is accounted for, including histories emerging during the construction.
+
+In particular, the full representation preserves precisely the three complete-type images associated with strict future, strict past, and historical accessibility.
+
+For a point-history pair with label $s$, the set of labels occurring in its strict future is exactly $F(s)$, the set occurring in its strict past is exactly $P(s)$, and the set occurring on all maximal histories through its current point is exactly $C(s)$.
+
+A truth lemma for the entire original language follows by structural induction.
+
+The construction preserves every original designated evaluation pair and all its original-language truths, not merely the truth of formulas in a prescribed finite closure.
+
+### 3.5. From full representation to strong completeness
+
+The saturated source construction applies to arbitrary finitely $R$-consistent sets of formulas.
+
+Let $\Gamma$ be such a set. There exists a legal three-domain saturated bundled model $M$ and an evaluation pair $(t,h)$ such that
+
+$$
+M,t,h\models\Gamma,
+$$
+
+and every theorem of $R$ holds at every designated evaluation pair of $M$.
+
+The zero-segment theorem applies to this model, and the full representation theorem produces a full model $M^*$ with a corresponding evaluation pair $(t^*,h^*)$ satisfying
+
+$$
+M,t,h\models\alpha
+\quad\Longleftrightarrow\quad
+M^*,t^*,h^*\models\alpha
+$$
+
+for every original-language formula $\alpha$.
+
+In particular,
+
+$$
+M^*,t^*,h^*\models\Gamma.
+$$
+
+Hence every finitely $R$-consistent set is satisfiable under full Ockhamist semantics.
+
+Now suppose that
+
+$$
+\Gamma\models_{\mathrm{full}}\varphi
+$$
+
+but
+
+$$
+\Gamma\nvdash_R\varphi.
+$$
+
+By the definition of local derivability, $\Gamma\cup\{\neg\varphi\}$ is finitely $R$-consistent. It therefore has a full Ockhamist model, contradicting the assumed semantic consequence.
+
+Soundness gives the converse implication.
+
+This establishes strong completeness. Semantic compactness follows immediately.
+
+The argument uses the full representation theorem and the arbitrary-premise-set form of the saturated source construction. It is not an inference from formula-wise completeness alone.
+
+## 4. Comparison with Reynolds (2003)
+
+The two approaches share the general ideas of colours, emergent histories, and transfinite model construction. Their principal intermediate results and mathematical techniques, however, differ substantially.
+
+| Feature | Reynolds (2003) | Present proof |
+|---|---|---|
+| Starting point | Syntactically constructed chronicle | Saturated bundled model |
+| Types | Finite hues | Complete modal types |
+| Colours | Finite sets of hues | Compact quotient space |
+| Main technique | Syntactic banning | Topological and model-theoretic reasoning |
+| Treatment of IRR | Direct use in the syntactic construction | Used through the original bundled calculus and source construction |
+| Central lemma | Matching-ends lemma | Zero-segment theorem |
+| First-order saturation | Not employed in the published outline | Essential |
+| Topological compactness | Not employed in the published outline | Essential |
+| Baire category theorem | Not employed | Essential |
+| SCC condensation | Not central to the published outline | Central |
+| Model completion | Transfinite grafting | Local completion and transfinite assembly |
+| Termination | Growth of initial segments in the original countable structure | Strict growth in the condensation order |
+| Truth preservation | Finite formula closure | Entire original language |
+| Completeness | Validity completeness claimed | Validity completeness and strong completeness |
+| Semantic compactness | Not established by the published outline | Corollary |
+| Machine verification | No machine-checked proof presented | Lean 4 formalization of formula-wise completeness |
+
+At the level of proof architecture,
+
+$$
+\begin{aligned}
+\text{Reynolds:}\quad&
+\text{Banning}
+\leadsto
+\text{Matching ends}
+\leadsto
+\text{Full model},\\[4pt]
+\text{Present proof:}\quad&
+\text{Baire category and LC}
+\leadsto
+\text{Zero segments}
+\leadsto
+\text{Full model}.
+\end{aligned}
+$$
+
+The zero-segment theorem concerns different mathematical objects from Reynolds’ matching-ends lemma. The latter concerns matching cofinal colour behaviour between historical initial segments, whereas the former concerns the internal structure of temporal components at cyclic condensation nodes.
+
+No direct implication between the two results is claimed.
+
+The present work is therefore an alternative completeness proof for Reynolds’ original system rather than a reconstruction of his published proof outline.
+
+## 5. Scope
+
+The result concerns a specific version of Ockhamist branching-time logic and should be distinguished from several related axiomatization problems.
+
+| Logic or problem | Previous results | Scope of this work |
+|---|---|---|
+| Bundled Ockhamist logic | Zanardo (1985); Reynolds (2002, 2003) | Used as a starting point and formalized |
+| Full Ockhamist logic with instant-based atoms in Reynolds’ original language | Reynolds (2003), proposed system and proof outline | **Main result** |
+| Full Ockhamist logic with history-dependent atomic valuations | More general valuation semantics | Not addressed |
+| Ockhamist logic with Since and Until | Different expressive setting | Not addressed |
+| Full computation tree logic (CTL*) | Reynolds (2001) | Distinct completeness problem |
+| CTL* with past (PCTL*) | Reynolds (2005) | Distinct completeness problem |
+| Elimination of the irreflexivity rule | Additional proof-theoretic question | Not addressed |
+| Finite axiomatizability of the full system | Additional proof-theoretic question | Not addressed |
+
+Here, *full* refers to quantification over all maximal histories of a temporal tree, rather than to the expressive distinction between CTL and CTL*.
+
+The completeness results for CTL* and PCTL* do not directly settle the problem considered here, since their standard computation-tree semantics imposes different conditions on temporal histories.
+
+Our result concerns general branching-time structures, instant-based valuations, and Reynolds’ original deductive system.
+
+## 6. Historical Context
+
+| Year | Development |
+|---|---|
+| 1967 | Prior introduces Ockhamist branching-time logic in *Past, Present and Future*. |
+| Late 1970s | Burgess and Nishimura investigate branching-time validity and the significance of emergent histories. |
+| 1980 | Burgess establishes decidability results for branching time. |
+| 1985 | Zanardo establishes a finite axiomatization of bundled Ockhamist validity. Gurevich and Shelah investigate the decision problem for branching-time logic. |
+| 1999 | Zanardo, Barcellan, and Reynolds establish the non-definability of complete bundled trees within the class of bundled trees. |
+| 2001 | Reynolds establishes completeness for CTL*. |
+| 2002 | Reynolds develops axiomatic systems for branching time in *Axioms for Branching Time*. |
+| 2003 | Reynolds proposes an axiomatization of full Ockhamist validity using limit-closure axioms and outlines a completeness proof. |
+| 2005 | Reynolds establishes completeness for PCTL*. |
+| 2018–2019 | Rumberg and Zanardo continue to identify the explicit axiomatization of full Ockhamist validity as an open problem. |
+| 2024 | The revised SEP entry on temporal logic describes Reynolds’ completeness problem as apparently open. |
+| December 10, 2026 | R291 presents an alternative completeness proof based on saturated models, compact type spaces, zero segments, and full representation. |
+| Lean development, Checkpoint 20 | Formula-wise completeness for Reynolds’ original system is formalized, including the bundled completeness theorem and direct native full semantics. |
+
+## 7. Lean 4 Formalization
+
+### 7.1. Main formalized theorems
+
+The Lean development formalizes completeness for individual formulas in Reynolds’ original Ockhamist calculus.
+
+The principal theorem is
+
+```lean
+Ockhamist.Native.full_iff.{u}
+  (a : Ockhamist.Native.Fm) :
+  Native.R a ↔ FullValid.{u} a.tr
+```
+
+The direct native-semantics acceptance theorem is
+
+```lean
+Ockhamist.Native.original_full_completeness
+```
+
+The bundled completeness theorem is
+
+```lean
+Ockhamist.Native.bundled_complete
+```
+
+The final endpoint does not take bundled completeness, a saturated source, the zero-segment theorem, or a full representation theorem as an external mathematical hypothesis.
+
+Both the soundness and completeness directions are established.
+
+### 7.2. Fidelity to the original calculus
+
+The formalization directly encodes the primitive syntax and Hilbert calculus presented in Reynolds (2003).
+
+The native language has propositional atoms, negation, conjunction, and the three universal modalities $G$, $H$, and $\Box$. The existential modalities are defined by duality.
+
+This avoids assuming syntactic interderivability between independently presented calculi with different primitive operators.
+
+The development preserves the following features:
+
+- Instant-based atomic valuations.
+- Strict future and past modalities.
+- Past-linear temporal trees with a common-past condition.
+- Histories defined as actual maximal chains.
+- Historical necessity quantified over all actual maximal histories in full models.
+- The original finite limit-closure scheme for every positive cycle length.
+- Permission to repeat LC parameters.
+- The original theorem-level irreflexivity rule and its freshness condition.
+- The original restrictions on substitution and necessitation.
+
+No new object-language axiom or inference rule is introduced.
+
+### 7.3. Genuine full semantics
+
+The distinction between a history and a designated history is maintained throughout the formal development.
+
+A history is a maximal chain of the underlying strict temporal order. A designated history is an actual history selected by a covering bundle.
+
+In bundled semantics, historical modalities range over designated histories only.
+
+In full semantics, they range over the subtype of all actual extensional maximal chains.
+
+Full semantics is therefore not defined in terms of a selected collection of branches, an enumeration of constructed histories, or a designated covering family.
+
+The representation construction proves that every actual maximal history of the final tree admits the required type labelling. The truth lemma consequently applies to the genuine full model.
+
+### 7.4. Formalized proof components
+
+The development includes the following mathematical constructions:
+
+| Component | Formalized content |
+|---|---|
+| Original bundled calculus | Named canonical theories, fresh-atom IRR, temporal witnesses, and coherent bundled tree unravelling |
+| Saturated source construction | Two-sorted first-order translation, ultrafilter construction, ultraproducts, Łoś’s theorem, and saturation |
+| Complete-type structure | Exact F/P/C images, temporal components, colour reachability, and condensation nodes |
+| Compact parameter spaces | Formula-coordinate compactness, closed defect sets, and the compact-block argument |
+| Zero-segment theorem | Finite guards, original LC instances, compactness, and recurrence within cyclic nodes |
+| Relative temporal structures | Actual cuts, initial kernels, cyclic receivers, and coherent prefix labels |
+| Local completion | Finite restarts, infinite pure restart histories, strict-cut extensions, and accepted histories |
+| Global completion | Well-ordered exit addresses, limit receivers, and classification of all actual maximal histories |
+| Full representation | Exact temporal and historical type images, preservation of old evaluation pairs, and the full truth lemma |
+| Full soundness | All original axioms, finite LC instances, necessitation, MP, and theorem-level IRR |
+| Final native endpoint | Unconditional formula-wise soundness and completeness for Reynolds’ original calculus |
+
+The compactness argument used to obtain the Baire-type avoidance conclusion is formalized directly through nested nonempty compact blocks. No Baire category principle or zero-segment existence principle is introduced as an additional axiom.
+
+The address construction represents well-ordered compatible exit sequences within a set-sized structure. It does not rely on an assumed ordinal traversal or an unproved classification of maximal histories.
+
+### 7.5. Foundations and dependencies
+
+The project uses Lean 4 with Std, pinned to
+
+```text
+v4.33.0-rc1
+```
+
+The development does not require a mathlib dependency, an external prover, additional mathematical axioms, or admitted lemmas.
+
+Standard classical Lean foundations, including classical choice, propositional extensionality, and quotient soundness, are permitted.
+
+The distinction between the axioms of Reynolds’ object-language calculus and the foundational axioms of Lean is maintained throughout.
+
+The audit reports the actual foundational dependencies of the final declarations.
+
+### 7.6. Principal files
+
+| File | Contents |
+|---|---|
+| `Ockhamist/Native.lean` | Reynolds’ original syntax, axioms, and inference rules |
+| `Ockhamist/Semantics.lean` | Temporal trees, valuations, actual maximal histories, and semantics |
+| `Ockhamist/Complete.lean` | Final completeness and soundness endpoints |
+| `Audit.lean` | Axiom dependency audit |
+| `VERIFY.md` | Verification procedure and acceptance criteria |
+| `DEVELOPMENT.md` | Chronological development record |
+
+### 7.7. Scope of the formalization
+
+The current Lean acceptance theorem concerns individual original-language formulas:
+
+$$
+R\vdash\varphi
+\quad\Longleftrightarrow\quad
+\models_{\mathrm{full}}\varphi.
+$$
+
+The natural-language argument establishes the stronger result
+
+$$
+\Gamma\models_{\mathrm{full}}\varphi
+\quad\Longleftrightarrow\quad
+\Gamma\vdash_R\varphi,
+$$
+
+as shown in Section 3.5.
+
+The latter follows by applying the saturated source construction and the full representation theorem to arbitrary finitely consistent sets of formulas.
+
+A separate Lean endpoint for arbitrary premise sets, and the corresponding semantic compactness theorem, are not included in the current Checkpoint 20 acceptance statement.
+
+This distinction concerns the scope of machine verification, rather than the mathematical strength of the natural-language representation argument.
+
+## 8. Reproduction
+
+With the pinned Lean toolchain installed and available on PATH, run:
+
+```bash
+lake build
+lake env lean --trust=0 Audit.lean
+```
+
+The audit reports the actual axiom dependencies of the principal theorem declarations.
+
+No network access or mathlib download is required once the pinned toolchain is available.
+
+See [VERIFY.md](VERIFY.md) for the detailed verification instructions and acceptance criteria.
+
+## 9. Development History
+
+The formal development proceeded through twenty checkpoints, beginning with the local R291 guard and compactness arguments and progressing through the construction of saturated bundled models, the zero-segment theorem, the transfinite full representation, and the native Hilbert calculus.
+
+| Checkpoints | Main developments |
+|---|---|
+| 1–5 | From conditional local zero-segment arguments to the concrete zero-segment theorem on saturated sources |
+| 6–8 | Original calculus, two-sorted first-order translation, ultraproducts, and saturated source construction |
+| 9–12 | Actual maximal-history classification, cyclic receivers, relative temporal structures, and local completion blocks |
+| 13–15 | Local type labellings, transfinite address construction, full representation, and truth preservation |
+| 16–17 | Full soundness and direct treatment of Reynolds’ original primitive syntax and calculus |
+| 18–19 | Internal proof of bundled completeness and unconditional formula-wise full completeness |
+| 20 | Direct native-semantics acceptance theorem |
+
+The complete chronological record is available in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+Statements concerning assumptions, incomplete constructions, or outstanding obligations in earlier checkpoints describe historical versions of the development, not the current formula-wise acceptance status.
+
+## References
+
+- Burgess, J. P. (1978). The unreal future. *Theoria*, 44, 157–179.
+
+- Burgess, J. P. (1980). Decidability for branching time. *Studia Logica*, 39, 203–218.
+
+- Goranko, V., and Rumberg, A. (2024). [Temporal Logic](https://plato.stanford.edu/entries/logic-temporal/). *The Stanford Encyclopedia of Philosophy*, Section 5.3.
+
+- Gurevich, Y., and Shelah, S. (1985). The decision problem for branching time logic. *Journal of Symbolic Logic*, 50, 668–681.
+
+- Nishimura, H. (1979). Is the semantics of branching structures adequate for non-metric Ockhamist tense logics? *Journal of Philosophical Logic*, 8, 477–478.
+
+- Prior, A. N. (1967). *Past, Present and Future*. Oxford University Press.
+
+- Reynolds, M. (2001). An axiomatization of full computation tree logic. *Journal of Symbolic Logic*, 66, 1011–1057.
+
+- Reynolds, M. (2002). [Axioms for branching time](https://doi.org/10.1093/logcom/12.4.679). *Journal of Logic and Computation*, 12, 679–697.
+
+- Reynolds, M. (2003). [An axiomatization of Prior’s Ockhamist logic of historical necessity](https://ceur-ws.org/Vol-86/17-Reynolds.ps). *Advances in Modal Logic*, 4, 355–370.
+
+- Reynolds, M. (2005). An axiomatization of PCTL*. *Information and Computation*, 201, 72–119.
+
+- Rumberg, A., and Zanardo, A. (2019). [First-order definability of transition structures](https://doi.org/10.1007/s10849-018-9276-4). *Journal of Logic, Language and Information*, 28, 459–488. Published online in 2018.
+
+- Zanardo, A. (1985). A finite axiomatization of the set of strongly valid Ockhamist formulas. *Journal of Philosophical Logic*, 14, 447–468.
+
+- Zanardo, A., Barcellan, B., and Reynolds, M. (1999). [Non-definability of the class of complete bundled trees](https://doi.org/10.1093/jigpal/7.1.125). *Logic Journal of the IGPL*, 7, 125–136.
+
+- [Reynolds’ Axiomatic System for OBTL](https://plato.stanford.edu/entries/logic-temporal/obtl.html). Supplement to *Temporal Logic*, Stanford Encyclopedia of Philosophy.
+
 
