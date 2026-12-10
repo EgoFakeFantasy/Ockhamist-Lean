@@ -31,3 +31,8 @@ Mark Reynolds, *An Axiomatization of Prior’s Ockhamist Logic of Historical Nec
 4. `Regression.Comb.distinguishing_formula`: on the same infinite tree and point valuation, all finite exit histories make □Fp true at the root; full inclusion of the infinite spine makes it false.
 5. `Regression.Fork.separate_yes_combined_no`: two separate possible witnesses do not imply one guarded future witness on a single history.
 6. `verify.sh` checks the source negatives, compares every requested declaration against the Lean-foundation allowlist, and replays the whole library with its imports. Standard foundational axioms are propext, Classical.choice and Quot.sound; no new axiom/assumed theorem/admitted proof is present.
+
+
+## Arbitrary local premises: stronger acceptance gate
+
+Run `sh verify-strong.sh` in the root. It clears the Lake build cache, runs the source scan, builds, checks the transitive axiom allowlist and replays the complete import closure in an empty kernel. It then re-elaborates each of the three new modules at trust zero and replays every project module individually, comparing the observed list against the source manifest. In addition to the unchanged formula-wise endpoint, the audited declarations include the source realizing all premises at one incident pair, semantic compactness, strong completeness, consequence compactness, the consistency/satisfiability equivalence, and counterexamples to applying necessitation or IRR to open premises. See [the proof note](docs/strong-completeness.zh.md).

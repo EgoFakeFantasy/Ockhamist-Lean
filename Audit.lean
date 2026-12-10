@@ -136,3 +136,14 @@ import Ockhamist
 #print axioms Ockhamist.Regression.Fork.separate_yes_combined_no
 #print axioms Ockhamist.Native.actual_iff
 #print axioms Ockhamist.Native.original_full_completeness
+
+#print axioms Ockhamist.Native.actual_compactness
+#print axioms Ockhamist.Native.local_sound
+#print axioms Ockhamist.Native.original_strong_completeness
+#print axioms Ockhamist.Native.local_consequence_compactness
+#print axioms Ockhamist.Native.consistent_iff_actually_satisfiable
+#print axioms Ockhamist.Native.empty_premises
+#print axioms Ockhamist.Native.LocalTests.open_future_necessitation_fails
+#print axioms Ockhamist.Native.LocalTests.open_irr_fails
+#print axioms Ockhamist.Native.LocalTests.different_histories_do_not_combine
+#print axioms Ockhamist.Native.saturated_source_of_full_factors

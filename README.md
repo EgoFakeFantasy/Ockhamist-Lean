@@ -12,13 +12,13 @@ We present a completeness proof for Reynolds’ original system. Our approach us
 
 The construction also yields strong completeness and semantic compactness.
 
-Completeness for individual formulas has additionally been formalized in Lean 4. The formalization includes the completeness of Reynolds’ bundled base system, the construction of saturated bundled models, the zero-segment theorem, the full representation construction, and soundness for the original deductive system.
+Both formula-wise and arbitrary-premise local completeness have been formalized in Lean 4. The formalization includes the completeness of Reynolds’ bundled base system, the construction of saturated bundled models, the zero-segment theorem, the full representation construction, and soundness for the original deductive system.
 
 ## Formalization Status
 
-**Current Lean acceptance status: Checkpoint 20.**
+**Lean status: the Checkpoint 20 formula-wise theorem is preserved; strong completeness and semantic compactness are now formalized separately.**
 
-The principal formalized theorem is:
+The original formula-wise theorem is:
 
 ```lean
 Ockhamist.Native.full_iff.{u}
@@ -48,10 +48,10 @@ Ockhamist.Native.bundled_complete
 | Full representation | Proved | Formalized |
 | Full soundness | Established in the literature | Formalized |
 | Full completeness for individual formulas | Proved | Formalized |
-| Strong completeness for arbitrary premise sets | Corollary of the construction |  |
-| Semantic compactness | Corollary of the construction |  |
+| Strong completeness for arbitrary premise sets | Corollary of the construction | Formalized |
+| Semantic compactness | Corollary of the construction | Formalized |
 
-See [VERIFY.md](VERIFY.md) for the verification procedure and axiom audit.
+See [VERIFY.md](VERIFY.md) for the verification procedure and axiom audit. The new endpoints are [actual_compactness](Ockhamist/StrongCompactness.lean), [original_strong_completeness](Ockhamist/StrongCompleteness.lean), and [consistent_iff_actually_satisfiable](Ockhamist/StrongConsequences.lean). A [one-page proof in Chinese](docs/strong-completeness.zh.md) records the quantifiers. Run `sh verify-strong.sh` for the clean build and kernel replays.
 
 ## 1. Introduction
 
@@ -79,7 +79,7 @@ The present work addresses Reynolds’ completeness problem through an alternati
 
 The resulting representation theorem accounts for all actual maximal histories and preserves truth in the entire original language. Consequently, the argument establishes not only completeness for validity but also strong completeness and semantic compactness.
 
-We provide a Lean 4 formalization of completeness for individual formulas. The formal development encodes Reynolds’ original Hilbert system, including its theorem-level irreflexivity rule and all finite limit-closure instances.
+We provide Lean 4 formalizations of both formula-wise completeness and strong local completeness. The formal development encodes Reynolds’ original Hilbert system, including its theorem-level irreflexivity rule and all finite limit-closure instances.
 
 The completeness of the bundled base system is itself proved within Lean, rather than supplied as an external assumption. The final theorem concerns genuine full Ockhamist semantics, with historical modalities ranging over all actual maximal chains.
 
@@ -232,7 +232,7 @@ R\vdash\varphi
 \models_{\mathrm{full}}\varphi.
 ```
 
-This is the formula-wise completeness theorem proposed by Reynolds (2003) and the principal theorem formalized in Lean 4.
+This is the formula-wise completeness theorem proposed by Reynolds (2003) and is formalized in Lean 4.
 
 ### 2.5. Semantic compactness
 
@@ -503,7 +503,7 @@ The two approaches share the general ideas of colours, emergent histories, and t
 | Truth preservation | Finite formula closure | Entire original language |
 | Completeness | Validity completeness claimed | Validity completeness and strong completeness |
 | Semantic compactness | Not established by the published outline | Corollary |
-| Machine verification | No machine-checked proof presented | Lean 4 formalization of formula-wise completeness |
+| Machine verification | No machine-checked proof presented | Lean 4 formalization of formula-wise and strong local completeness |
 
 At the level of proof architecture,
 
@@ -573,7 +573,7 @@ Our result concerns general branching-time structures, instant-based valuations,
 
 ### 7.1. Main formalized theorems
 
-The Lean development formalizes completeness for individual formulas in Reynolds’ original Ockhamist calculus.
+The Lean development proves completeness both for individual formulas and for arbitrary sets of local premises in Reynolds’ original Ockhamist calculus.
 
 The principal theorem is
 
@@ -682,33 +682,18 @@ The audit reports the actual foundational dependencies of the final declarations
 | `Ockhamist/Complete.lean` | Final completeness and soundness endpoints |
 | `Audit.lean` | Axiom dependency audit |
 | `VERIFY.md` | Verification procedure and acceptance criteria |
-| `DEVELOPMENT.md` | Chronological development record |
+| `Ockhamist/StrongCompactness.lean`, `StrongCompleteness.lean`, `StrongConsequences.lean` | Arbitrary local premises, compactness and rule regressions |
 
 ### 7.7. Scope of the formalization
 
-The current Lean acceptance theorem concerns individual original-language formulas:
+Checkpoint 20 established formula-wise full completeness; it did not contain a Lean statement for an arbitrary set of premises. The extension formalizes §3.5 as a separate result. For any predicate `Γ : Fm → Prop` and original formula `a`, the new theorem is
 
-```math
-R\vdash\varphi
-\quad\Longleftrightarrow\quad
-\models_{\mathrm{full}}\varphi.
+```lean
+Ockhamist.Native.original_strong_completeness (Γ : Fm → Prop) (a : Fm) :
+  FromPremises Γ a ↔ LocalEntails.{u} Γ a
 ```
 
-The natural-language argument establishes the stronger result
-
-```math
-\Gamma\models_{\mathrm{full}}\varphi
-\quad\Longleftrightarrow\quad
-\Gamma\vdash_R\varphi,
-```
-
-as shown in Section 3.5.
-
-The latter follows by applying the saturated source construction and the full representation theorem to arbitrary finitely consistent sets of formulas.
-
-A separate Lean endpoint for arbitrary premise sets, and the corresponding semantic compactness theorem, are not included in the current Checkpoint 20 acceptance statement.
-
-This distinction concerns the scope of machine verification, rather than the mathematical strength of the natural-language representation argument.
+On the left, a finite list L of formulas of Γ is selected and the original calculus proves (∧L) → a with **no open hypotheses**. On the right, the premises and conclusion share the same moment **and** the same actual maximal history. No closure of Γ under necessitation or IRR is required. The satisfiability theorem `actual_compactness` equates joint realization with realization of every finite subtheory. Both the models of finite premise sets used as factors (not necessarily finite trees) and the full model obtained by reconstruction use moment types in the same arbitrary Lean universe.
 
 ## 8. Reproduction
 
@@ -739,7 +724,7 @@ The formal development proceeded through twenty checkpoints, beginning with the 
 | 18–19 | Internal proof of bundled completeness and unconditional formula-wise full completeness |
 | 20 | Direct native-semantics acceptance theorem |
 
-The complete chronological record is available in [DEVELOPMENT.md](DEVELOPMENT.md).
+The strong-completeness extension is separate from the twenty original checkpoints; its proof and tests are listed above.
 
 Statements concerning assumptions, incomplete constructions, or outstanding obligations in earlier checkpoints describe historical versions of the development, not the current formula-wise acceptance status.
 

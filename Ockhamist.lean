@@ -36,3 +36,4 @@ import Ockhamist.Itinerary
 import Ockhamist.BundledTree
 import Ockhamist.Complete
 import Ockhamist.Acceptance
+import Ockhamist.StrongConsequences
