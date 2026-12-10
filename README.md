@@ -48,8 +48,8 @@ Ockhamist.Native.bundled_complete
 | Full representation | Proved | Formalized |
 | Full soundness | Established in the literature | Formalized |
 | Full completeness for individual formulas | Proved | Formalized |
-| Strong completeness for arbitrary premise sets | Corollary of the construction | Not yet formalized as a separate endpoint |
-| Semantic compactness | Corollary of the construction | Not yet formalized as a separate endpoint |
+| Strong completeness for arbitrary premise sets | Corollary of the construction |  |
+| Semantic compactness | Corollary of the construction |  |
 
 See [VERIFY.md](VERIFY.md) for the verification procedure and axiom audit.
 
@@ -89,14 +89,12 @@ The completeness of the bundled base system is itself proved within Lean, rather
 
 We consider Reynolds’ original propositional Ockhamist language
 
-$$
-\varphi ::= p
+$$\varphi ::= p
 \mid \neg\varphi
 \mid (\varphi\land\varphi)
 \mid G\varphi
 \mid H\varphi
-\mid \Box\varphi,
-$$
+\mid \Box\varphi,$$
 
 where $G$ and $H$ quantify over the strict future and strict past of the current history, respectively, and $\Box$ expresses historical necessity.
 
