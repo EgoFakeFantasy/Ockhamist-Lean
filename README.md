@@ -89,22 +89,30 @@ The completeness of the bundled base system is itself proved within Lean, rather
 
 We consider Reynolds’ original propositional Ockhamist language
 
-$$\varphi ::= p
+```math
+\varphi ::= p
 \mid \neg\varphi
 \mid (\varphi\land\varphi)
 \mid G\varphi
 \mid H\varphi
-\mid \Box\varphi,$$
+\mid \Box\varphi,
+```
 
 where $G$ and $H$ quantify over the strict future and strict past of the current history, respectively, and $\Box$ expresses historical necessity.
 
 The existential modalities are defined by duality:
 
-$$F\varphi:=\neg G\neg\varphi,$$
+```math
+F\varphi:=\neg G\neg\varphi,
+```
 
-$$P\varphi:=\neg H\neg\varphi,$$
+```math
+P\varphi:=\neg H\neg\varphi,
+```
 
-$$\Diamond\varphi:=\neg\Box\neg\varphi.$$
+```math
+\Diamond\varphi:=\neg\Box\neg\varphi.
+```
 
 The underlying temporal structures are strict partial orders satisfying past linearity and the common-past condition. Histories are maximal chains, and atomic propositions are instant-based.
 
@@ -112,27 +120,41 @@ More precisely, a bundled model consists of a temporal tree $(T,<)$, a covering 
 
 Let
 
-$$\operatorname{Hist}(T)$$
+```math
+\mathrm{Hist}(T)
+```
 
 denote the collection of all maximal chains of $T$. A bundled model satisfies
 
-$$\mathcal B\subseteq\operatorname{Hist}(T),\qquad\bigcup\mathcal B=T.$$
+```math
+\mathcal B\subseteq\mathrm{Hist}(T),\qquad\bigcup\mathcal B=T.
+```
 
 A model is full if
 
-$$\mathcal B=\operatorname{Hist}(T).$$
+```math
+\mathcal B=\mathrm{Hist}(T).
+```
 
 At an evaluation pair $(t,h)$, the principal semantic clauses are
 
-$$M,t,h\models p\quad\Longleftrightarrow\quad t\in V(p),$$
+```math
+M,t,h\models p\quad\Longleftrightarrow\quad t\in V(p),
+```
 
-$$M,t,h\models F\varphi\quad\Longleftrightarrow\quad\exists s\in h\;(t<s\land M,s,h\models\varphi),$$
+```math
+M,t,h\models F\varphi\quad\Longleftrightarrow\quad\exists s\in h\;(t<s\land M,s,h\models\varphi),
+```
 
-$$M,t,h\models P\varphi\quad\Longleftrightarrow\quad\exists s\in h\;(s<t\land M,s,h\models\varphi),$$
+```math
+M,t,h\models P\varphi\quad\Longleftrightarrow\quad\exists s\in h\;(s<t\land M,s,h\models\varphi),
+```
 
 and
 
-$$M,t,h\models\Box\varphi\quad\Longleftrightarrow\quad\forall k\in\mathcal B\;(t\in k\Rightarrow M,t,k\models\varphi).$$
+```math
+M,t,h\models\Box\varphi\quad\Longleftrightarrow\quad\forall k\in\mathcal B\;(t\in k\Rightarrow M,t,k\models\varphi).
+```
 
 In full models, the final quantifier ranges over all actual maximal histories through $t$.
 
@@ -142,17 +164,22 @@ No restriction to discrete time, finite branching, or histories of a prescribed 
 
 Let $B$ denote Reynolds’ bundled system and
 
-$$R=B+\{\mathrm{LC}_n:n\geq 1\}$$
+```math
+R=B+\{\mathrm{LC}_n:n\geq 1\}
+```
 
 his proposed system for full Ockhamist validity, retaining the original irreflexivity rule.
 
 Writing
 
-$$G^{\leq}\varphi:=\varphi\land G\varphi,$$
+```math
+G^{\leq}\varphi:=\varphi\land G\varphi,
+```
 
 the limit-closure scheme is
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 &\Box G^{\leq}
 \bigwedge_{j<n}
 (\Diamond\alpha_j\to
@@ -162,7 +189,8 @@ $$\begin{aligned}
 \bigwedge_{j<n}
 (\Diamond\alpha_j\to
 F\Diamond\alpha_{j+1}),
-\end{aligned}$$
+\end{aligned}
+```
 
 where the indices are taken modulo $n$.
 
@@ -170,7 +198,9 @@ The original scheme includes every positive finite cycle length and permits repe
 
 The original theorem-level irreflexivity rule is
 
-$$\frac{(p\land H\neg p)\to\varphi}{\varphi}\qquad p\notin\operatorname{At}(\varphi).$$
+```math
+\frac{(p\land H\neg p)\to\varphi}{\varphi}\qquad p\notin\mathrm{At}(\varphi).
+```
 
 The rule applies to theorems, not to arbitrary open assumptions.
 
@@ -180,11 +210,15 @@ No infinitary inference rule or unrestricted substitution rule is added.
 
 **Theorem (Strong Completeness).** For every set $\Gamma$ of formulas in the original countable Ockhamist language and every formula $\varphi$,
 
-$$\Gamma\models_{\mathrm{full}}\varphi\quad\Longleftrightarrow\quad\Gamma\vdash_R\varphi,$$
+```math
+\Gamma\models_{\mathrm{full}}\varphi\quad\Longleftrightarrow\quad\Gamma\vdash_R\varphi,
+```
 
 where local derivability is defined by
 
-$$\Gamma\vdash_R\varphi\quad\Longleftrightarrow\quad\exists\Gamma_0\subseteq_{\mathrm{fin}}\Gamma\quad R\vdash\left(\bigwedge\Gamma_0\right)\to\varphi.$$
+```math
+\Gamma\vdash_R\varphi\quad\Longleftrightarrow\quad\exists\Gamma_0\subseteq_{\mathrm{fin}}\Gamma\quad R\vdash\left(\bigwedge\Gamma_0\right)\to\varphi.
+```
 
 Equivalently, every finitely $R$-consistent set of formulas is satisfiable at an instant-history pair in a full Ockhamist model.
 
@@ -192,9 +226,11 @@ Equivalently, every finitely $R$-consistent set of formulas is satisfiable at an
 
 **Corollary.** For every original-language formula $\varphi$,
 
-$$R\vdash\varphi
+```math
+R\vdash\varphi
 \quad\Longleftrightarrow\quad
-\models_{\mathrm{full}}\varphi.$$
+\models_{\mathrm{full}}\varphi.
+```
 
 This is the formula-wise completeness theorem proposed by Reynolds (2003) and the principal theorem formalized in Lean 4.
 
@@ -228,9 +264,11 @@ Using bundled completeness, first-order compactness, and saturation, we obtain a
 
 Let $S$ be the space of all complete modal types realized in this model, equipped with the formula topology generated by the clopen sets
 
-$$\widehat{\alpha}
+```math
+\widehat{\alpha}
 =
-\{s\in S:\alpha\in s\}.$$
+\{s\in S:\alpha\in s\}.
+```
 
 The space $S$ is compact, zero-dimensional, and metrizable.
 
@@ -238,23 +276,29 @@ Saturation ensures that the complete type of an evaluation pair determines the e
 
 For each $s\in S$, write
 
-$$F(s),\qquad P(s),\qquad C(s)$$
+```math
+F(s),\qquad P(s),\qquad C(s)
+```
 
 for these three complete-type images.
 
 In particular, the strict temporal type relation $\rho$ satisfies
 
-$$s\rho t
+```math
+s\rho t
 \quad\Longleftrightarrow\quad
 t\in F(s)
 \quad\Longleftrightarrow\quad
-\forall\alpha\in t\;(F\alpha\in s).$$
+\forall\alpha\in t\;(F\alpha\in s).
+```
 
 The relation $\rho$ is transitive, and the strict past relation is its converse. The relation induced by historical accessibility is an equivalence relation.
 
 The latter gives rise to the compact colour space
 
-$$X=S/C.$$
+```math
+X=S/C.
+```
 
 Unlike Reynolds’ finite colours, the elements of $X$ need not be individually definable by finite formulas. Nevertheless, clopen subsets of $X$ admit finite descriptions in the original language.
 
@@ -270,7 +314,9 @@ The component $K_i^D$ contains exactly one complete type of each colour in $D$, 
 
 **Theorem (Zero-Segment Theorem).** Every cyclic condensation node $D$ admits a temporal component $i\in I(D)$ such that
 
-$$L_i^D=K_i^D.$$
+```math
+L_i^D=K_i^D.
+```
 
 Thus, there is a temporal component whose entire $D$-segment consists of its initial strongly connected component.
 
@@ -280,39 +326,49 @@ The existence of a zero segment does not require the corresponding history to te
 
 For each formula $\alpha$, define the closed defect set
 
-$$B_\alpha(D)=
+```math
+B_\alpha(D)=
 \left\{
 i\in I(D):
 \begin{array}{l}
 L_i^D\cap\widehat{\alpha}\neq\varnothing,\\
 L_i^D\cap\widehat{\neg F\alpha}\neq\varnothing
 \end{array}
-\right\}.$$
+\right\}.
+```
 
 The non-zero segments are precisely those belonging to at least one defect set:
 
-$$\{i\in I(D):L_i^D\neq K_i^D\}
+```math
+\{i\in I(D):L_i^D\neq K_i^D\}
 =
-\bigcup_{\alpha}B_\alpha(D).$$
+\bigcup_{\alpha}B_\alpha(D).
+```
 
 Suppose that no zero segment exists. Then
 
-$$I(D)=\bigcup_\alpha B_\alpha(D).$$
+```math
+I(D)=\bigcup_\alpha B_\alpha(D).
+```
 
 Since $I(D)$ is a nonempty compact parameter space and the original language is countable, the Baire category theorem implies that some defect set has nonempty relative interior.
 
 The key observation is that such an interior gives rise to a finite formula of the original language,
 
-$$a_{V,\alpha}
+```math
+a_{V,\alpha}
 :=
-\Diamond F(\chi_V\land\alpha),$$
+\Diamond F(\chi_V\land\alpha),
+```
 
 which defines $D$ relative to its future colour cone.
 
 Here $V$ is a clopen region of the temporal-component parameter space satisfying
 
-$$\varnothing\neq V\cap I(D)
-\subseteq B_\alpha(D),$$
+```math
+\varnothing\neq V\cap I(D)
+\subseteq B_\alpha(D),
+```
 
 and $\chi_V$ is a formula describing membership in $V$. Its truth value is constant along a given history.
 
@@ -320,16 +376,19 @@ The formula $a_{V,\alpha}$ holds throughout $D$ and fails at every colour belong
 
 Consequently,
 
-$$\operatorname{Int}_{I(D)} B_\alpha(D)
+```math
+\mathrm{Int}_{I(D)} B_\alpha(D)
 \neq\varnothing
 \quad\Longrightarrow\quad
-D\text{ is relatively open in its future cone}.$$
+D\text{ is relatively open in its future cone}.
+```
 
 Reynolds’ finite limit-closure axioms can then be applied to clopen regions of $D$. Saturation yields a single history exhibiting the required recurrence properties throughout $D$, establishing the existence of a zero segment and contradicting the initial assumption.
 
 The central argument is therefore
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 \text{Absence of zero segments}
 &\Longrightarrow
 \text{a countable closed defect cover}\\
@@ -339,7 +398,8 @@ $$\begin{aligned}
 \text{relative finite definability}\\
 &\Longrightarrow
 \text{existence of a zero segment}.
-\end{aligned}$$
+\end{aligned}
+```
 
 This connects Reynolds’ finite modal axioms with the topology of an infinite space of complete types.
 
@@ -378,31 +438,41 @@ The saturated source construction applies to arbitrary finitely $R$-consistent s
 
 Let $\Gamma$ be such a set. There exists a legal three-domain saturated bundled model $M$ and an evaluation pair $(t,h)$ such that
 
-$$M,t,h\models\Gamma,$$
+```math
+M,t,h\models\Gamma,
+```
 
 and every theorem of $R$ holds at every designated evaluation pair of $M$.
 
-The zero-segment theorem applies to this model, and the full representation theorem produces a full model $M^*$ with a corresponding evaluation pair $(t^*,h^*)$ satisfying
+The zero-segment theorem applies to this model, and the full representation theorem produces a full model $M^{\ast}$ with a corresponding evaluation pair $(t^{\ast},h^{\ast})$ satisfying
 
-$$M,t,h\models\alpha
+```math
+M,t,h\models\alpha
 \quad\Longleftrightarrow\quad
-M^*,t^*,h^*\models\alpha$$
+M^{\ast},t^{\ast},h^{\ast}\models\alpha
+```
 
 for every original-language formula $\alpha$.
 
 In particular,
 
-$$M^*,t^*,h^*\models\Gamma.$$
+```math
+M^{\ast},t^{\ast},h^{\ast}\models\Gamma.
+```
 
 Hence every finitely $R$-consistent set is satisfiable under full Ockhamist semantics.
 
 Now suppose that
 
-$$\Gamma\models_{\mathrm{full}}\varphi$$
+```math
+\Gamma\models_{\mathrm{full}}\varphi
+```
 
 but
 
-$$\Gamma\nvdash_R\varphi.$$
+```math
+\Gamma\nvdash_R\varphi.
+```
 
 By the definition of local derivability, $\Gamma\cup\{\neg\varphi\}$ is finitely $R$-consistent. It therefore has a full Ockhamist model, contradicting the assumed semantic consequence.
 
@@ -437,7 +507,8 @@ The two approaches share the general ideas of colours, emergent histories, and t
 
 At the level of proof architecture,
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 \text{Reynolds:}\quad&
 \text{Banning}
 \leadsto
@@ -450,7 +521,8 @@ $$\begin{aligned}
 \text{Zero segments}
 \leadsto
 \text{Full model}.
-\end{aligned}$$
+\end{aligned}
+```
 
 The zero-segment theorem concerns different mathematical objects from Reynolds’ matching-ends lemma. The latter concerns matching cofinal colour behaviour between historical initial segments, whereas the former concerns the internal structure of temporal components at cyclic condensation nodes.
 
@@ -468,14 +540,14 @@ The result concerns a specific version of Ockhamist branching-time logic and sho
 | Full Ockhamist logic with instant-based atoms in Reynolds’ original language | Reynolds (2003), proposed system and proof outline | **Main result** |
 | Full Ockhamist logic with history-dependent atomic valuations | More general valuation semantics | Not addressed |
 | Ockhamist logic with Since and Until | Different expressive setting | Not addressed |
-| Full computation tree logic (CTL*) | Reynolds (2001) | Distinct completeness problem |
-| CTL* with past (PCTL*) | Reynolds (2005) | Distinct completeness problem |
+| Full computation tree logic (CTL\*) | Reynolds (2001) | Distinct completeness problem |
+| CTL\* with past (PCTL\*) | Reynolds (2005) | Distinct completeness problem |
 | Elimination of the irreflexivity rule | Additional proof-theoretic question | Not addressed |
 | Finite axiomatizability of the full system | Additional proof-theoretic question | Not addressed |
 
-Here, *full* refers to quantification over all maximal histories of a temporal tree, rather than to the expressive distinction between CTL and CTL*.
+Here, *full* refers to quantification over all maximal histories of a temporal tree, rather than to the expressive distinction between CTL and CTL\*.
 
-The completeness results for CTL* and PCTL* do not directly settle the problem considered here, since their standard computation-tree semantics imposes different conditions on temporal histories.
+The completeness results for CTL\* and PCTL\* do not directly settle the problem considered here, since their standard computation-tree semantics imposes different conditions on temporal histories.
 
 Our result concerns general branching-time structures, instant-based valuations, and Reynolds’ original deductive system.
 
@@ -488,10 +560,10 @@ Our result concerns general branching-time structures, instant-based valuations,
 | 1980 | Burgess establishes decidability results for branching time. |
 | 1985 | Zanardo establishes a finite axiomatization of bundled Ockhamist validity. Gurevich and Shelah investigate the decision problem for branching-time logic. |
 | 1999 | Zanardo, Barcellan, and Reynolds establish the non-definability of complete bundled trees within the class of bundled trees. |
-| 2001 | Reynolds establishes completeness for CTL*. |
+| 2001 | Reynolds establishes completeness for CTL\*. |
 | 2002 | Reynolds develops axiomatic systems for branching time in *Axioms for Branching Time*. |
 | 2003 | Reynolds proposes an axiomatization of full Ockhamist validity using limit-closure axioms and outlines a completeness proof. |
-| 2005 | Reynolds establishes completeness for PCTL*. |
+| 2005 | Reynolds establishes completeness for PCTL\*. |
 | 2018–2019 | Rumberg and Zanardo continue to identify the explicit axiomatization of full Ockhamist validity as an open problem. |
 | 2024 | The revised SEP entry on temporal logic describes Reynolds’ completeness problem as apparently open. |
 | December 10, 2026 | R291 presents an alternative completeness proof based on saturated models, compact type spaces, zero segments, and full representation. |
@@ -616,15 +688,19 @@ The audit reports the actual foundational dependencies of the final declarations
 
 The current Lean acceptance theorem concerns individual original-language formulas:
 
-$$R\vdash\varphi
+```math
+R\vdash\varphi
 \quad\Longleftrightarrow\quad
-\models_{\mathrm{full}}\varphi.$$
+\models_{\mathrm{full}}\varphi.
+```
 
 The natural-language argument establishes the stronger result
 
-$$\Gamma\models_{\mathrm{full}}\varphi
+```math
+\Gamma\models_{\mathrm{full}}\varphi
 \quad\Longleftrightarrow\quad
-\Gamma\vdash_R\varphi,$$
+\Gamma\vdash_R\varphi,
+```
 
 as shown in Section 3.5.
 
@@ -696,5 +772,7 @@ Statements concerning assumptions, incomplete constructions, or outstanding obli
 - Zanardo, A., Barcellan, B., and Reynolds, M. (1999). [Non-definability of the class of complete bundled trees](https://doi.org/10.1093/jigpal/7.1.125). *Logic Journal of the IGPL*, 7, 125–136.
 
 - [Reynolds’ Axiomatic System for OBTL](https://plato.stanford.edu/entries/logic-temporal/obtl.html). Supplement to *Temporal Logic*, Stanford Encyclopedia of Philosophy.
+
+
 
 
