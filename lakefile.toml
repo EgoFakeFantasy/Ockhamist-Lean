@@ -1,0 +1,7 @@
+name = "Ockhamist"
+version = "0.1.0"
+defaultTargets = ["Ockhamist"]
+
+[[lean_lib]]
+name = "Ockhamist"
+
